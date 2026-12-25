@@ -1,5 +1,5 @@
 baseURL = "https://marinhero.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Marín Alcaraz"
 theme = "clarity"
 
@@ -10,7 +10,7 @@ theme = "clarity"
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     title = "Marín's - Blog"
     subtitle = ""
     keywords = ""
