@@ -1,15 +1,11 @@
 {{ define "main" }}
-<div class="post-list">
-    {{ range .Pages.GroupByDate "2006" }}
-    <section class="year-group">
-        <h2 class="year">{{ .Key }}</h2>
-        {{ range .Pages }}
-        <article class="post-item">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
-            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        </article>
-        {{ end }}
-    </section>
+<h1 class="page-title">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+<ul class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li>
+        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
     {{ end }}
-</div>
+</ul>
 {{ end }}

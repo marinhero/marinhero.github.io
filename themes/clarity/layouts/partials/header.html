@@ -1,24 +1,13 @@
 <header class="site-header">
     <div class="container">
-        <div class="header-content">
-            <h1 class="site-title">
-                <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
-            </h1>
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="hamburger"></span>
-            </button>
-            <nav class="site-nav" id="site-nav">
-                <ul>
-                    {{ range .Site.Menus.main }}
-                        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
-                    {{ end }}
-                    <li>
-                        <button id="theme-toggle" aria-label="Toggle dark mode">
-                            <span class="theme-icon">◐</span>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
-        </div>
+        <p class="site-title"><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></p>
+        <nav class="site-nav" aria-label="Main">
+            {{ $here := .RelPermalink }}
+            {{ $section := .Section }}
+            {{ range .Site.Menus.main }}
+            <a href="{{ .URL }}"{{ if eq .URL $here }} aria-current="page"{{ else if and (eq .URL "/posts/") (eq $section "posts") }} aria-current="true"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+            <button id="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon">◐</span></button>
+        </nav>
     </div>
 </header>

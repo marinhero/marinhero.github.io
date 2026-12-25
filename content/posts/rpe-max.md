@@ -28,7 +28,7 @@ This project was made with TypeScript, Deno and Denoflare. Setup was a breeze, t
 
 I've also set up an iOS shortcut to actually use this at the gym.
 
-<img width="683" alt="ios-shortcut" src="https://user-images.githubusercontent.com/316711/223001549-f9bb07df-e96d-4283-abf7-886ed7d02c57.png">
+![The iOS shortcut](https://user-images.githubusercontent.com/316711/223001549-f9bb07df-e96d-4283-abf7-886ed7d02c57.png)
 
 ## Denoflare Server
 
