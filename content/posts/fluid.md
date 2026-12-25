@@ -4,23 +4,21 @@ date = "2026-03-18"
 author = "Marín"
 tags = ["Go", "TUI", "Toys", "AI", "Deno", "TypeScript"]
 keywords = ["Go", "Bubbletea", "Charm", "TUI", "music", "file manager", "Deno", "corriente", "fluid"]
-description = "Two toys that form a pipeline: Corriente pulls music from the stream, Fluid carries it to shore."
+description = "Two toys I use to get music onto my waterproof headphones: Corriente downloads it and Fluid copies it over."
 showFullContent = false
 +++
 
-Nobody has MP3s anymore. Streaming won. But streaming doesn't work underwater.
+I like listening to music while I swim, but streaming doesn't work underwater.
 
-I tried using my headphones via Bluetooth — they obviously didn't work submerged. Not to mention the lifeguard reminding me that phones aren't allowed near the pool: if the screen breaks, they have to drain the whole thing.
+I tried using my headphones via Bluetooth and they obviously didn't work submerged. The lifeguard also reminded me that phones aren't allowed near the pool, because if the screen breaks they have to drain the whole thing.
 
-Luckily my waterproof headphones have built-in storage — but they need actual files. So I built two things: **Corriente** (Spanish for *current*) pulls music from the stream, and **Fluid** carries it to shore. Do other tools like these exist? Sure. But where's the fun in that?
+Luckily my waterproof headphones have built-in storage, but they need actual files. So I built two things: **Corriente** (Spanish for *current*), which downloads the music, and **Fluid**, which copies it to the headphones. Other tools like these exist, but building my own was more fun.
 
----
-
-## Corriente — The Current
+## Corriente
 
 ### The Need
 
-I hear a song I like. I want to do my swim workouts with it. But going from "I like this track" to "tagged MP3 on my server" has way too many manual steps in between.
+When I hear a song I like, I want to have it for my swim workouts. Getting it onto my server as a tagged MP3 takes way too many manual steps.
 
 ### The Prompt
 
@@ -28,17 +26,15 @@ I hear a song I like. I want to do my swim workouts with it. But going from "I l
 
 ### What I Got
 
-Corriente is a self-hosted API that turns streaming URLs into organized, tagged audio files. I share a link from an Apple Shortcut and it queues the download, finds the right match (with optional audio fingerprinting to avoid covers and live versions), tags everything with metadata and album art, and files it away. It runs on a home server in the background. TypeScript and Deno.
+Corriente is a self-hosted API that turns streaming URLs into organized, tagged audio files. I share a link from an Apple Shortcut and it queues the download, finds the right match (with optional audio fingerprinting to avoid covers and live versions), tags everything with metadata and album art, and puts it in the right folder. It runs in the background on my home server and it's written in TypeScript with Deno.
 
 ![Corriente web interface](/images/corriente.png)
 
----
-
-## Fluid — The Flow
+## Fluid
 
 ### The Need
 
-I have music on my server and waterproof headphones that mount as USB storage. Getting music from one to the other should be simple, but in 2026 it never is. My server doesn't have a monitor, so being able to do this over SSH was key.
+I have music on my server and waterproof headphones that mount as USB storage. I wanted an easy way to copy music from one to the other. My server doesn't have a monitor, so it had to work over SSH.
 
 ### The Prompt
 
@@ -46,14 +42,12 @@ I have music on my server and waterproof headphones that mount as USB storage. G
 
 ### What I Got
 
-Fluid does exactly one thing: move music to a USB device. Two panes, vim keys, select and copy. It detects USB devices and mounts them. You can preserve your folder structure or flatten everything to the root. That's it.
+Fluid copies music to a USB device. It has two panes and vim keys, and it detects USB devices and mounts them for you. You can preserve your folder structure or flatten everything to the root.
 
 ![Fluid file browser](/images/1.png)
 ![Fluid selecting files](/images/2.png)
 ![Fluid copying files](/images/3.png)
 
----
+## How I use this
 
-## How I Actually Use This
-
-My headphones stay plugged into the server, charging. I hear a song on my phone, tap an Apple Shortcut, and Corriente handles the rest — the file lands on the server, tagged and organized. Before a swim, I SSH in, open Fluid, and copy whatever's new to the headphones. Unplug, go to the pool.
+My headphones stay plugged into the server, charging. I hear a song on my phone, tap an Apple Shortcut, and Corriente downloads it to the server. Before a swim, I SSH in, open Fluid, and copy whatever's new to the headphones. Then I unplug them and go to the pool.
