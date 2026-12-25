@@ -6,22 +6,25 @@
 
 /* CSS Variables */
 :root {
-    /* Colors - Light Mode (Editorial palette) */
+    /* Colors - xterm on white */
     --bg-color: #FFFFFF;
-    --bg-secondary: #FAFAFA;
-    --text-color: #1a1a1a;
-    --text-secondary: #666666;
-    --text-tertiary: #888888;
-    --accent-color: #1a1a1a;
+    --bg-secondary: #F2F2F2;
+    --text-color: #000000;
+    --text-secondary: #333333;
+    --text-tertiary: #666666;
+    --accent-color: #000000;
     --accent-hover: #000000;
-    --link-color: #1a5f7a;
-    --link-hover: #0d3d4f;
-    --border-color: #E8E8E8;
-    --code-bg: #F5F5F5;
-    --header-bg: #FAFAFA;
-    --footer-bg: #FAFAFA;
-    --selection-bg: #1a5f7a;
+    --link-color: #0000EE;
+    --link-hover: #000000;
+    --border-color: #CCCCCC;
+    --code-bg: #F2F2F2;
+    --header-bg: #FFFFFF;
+    --footer-bg: #FFFFFF;
+    --selection-bg: #000000;
     --selection-color: #FFFFFF;
+    --prompt: #007A00;
+    --dir: #0000EE;
+    --cursor: #000000;
 
     /* Spacing Scale - Generous for editorial feel */
     --space-xs: 0.25rem;
@@ -35,7 +38,7 @@
     /* Typography */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-serif: 'Charter', 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
-    --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
 
     /* Typography Scale */
     --text-base: 1.1875rem;  /* 19px - editorial standard */
@@ -52,22 +55,25 @@
 }
 
 [data-theme="dark"] {
-    /* Dark mode - Kindle-like warmth */
-    --bg-color: #121212;
-    --bg-secondary: #1a1a1a;
-    --text-color: #e8e6e3;
-    --text-secondary: #a0a0a0;
-    --text-tertiary: #707070;
-    --accent-color: #e8e6e3;
-    --accent-hover: #FFFFFF;
-    --link-color: #7eb8c9;
-    --link-hover: #a5d4e4;
-    --border-color: #2a2a2a;
-    --code-bg: #1e1e1e;
-    --header-bg: #1a1a1a;
-    --footer-bg: #1a1a1a;
-    --selection-bg: #7eb8c9;
-    --selection-color: #121212;
+    /* Colors - xterm on black */
+    --bg-color: #000000;
+    --bg-secondary: #161616;
+    --text-color: #E5E5E5;
+    --text-secondary: #C0C0C0;
+    --text-tertiary: #8A8A8A;
+    --accent-color: #E5E5E5;
+    --accent-hover: #E5E5E5;
+    --link-color: #7A7AFF;
+    --link-hover: #FFFFFF;
+    --border-color: #333333;
+    --code-bg: #161616;
+    --header-bg: #000000;
+    --footer-bg: #000000;
+    --selection-bg: #E5E5E5;
+    --selection-color: #000000;
+    --prompt: #00CD00;
+    --dir: #7A7AFF;
+    --cursor: #E5E5E5;
 }
 
 /* ============================================
@@ -283,71 +289,209 @@ main.container {
 }
 
 /* ============================================
-   POST TABLE (Homepage) - Editorial list style
+   HOMEPAGE - name, links, and a shell behind the cursor
    ============================================ */
 
-.post-table {
-    font-family: var(--font-serif);
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/ibm-plex-mono-latin-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
 }
 
-.table-row {
+.home-tools {
+    position: fixed;
+    z-index: 2;
+    top: var(--space-lg);
+    right: var(--space-lg);
+}
+
+.home main.container {
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
-    align-items: baseline;
-    gap: var(--space-md);
-    padding: var(--space-md) 0;
+    align-items: center;
+}
+
+.home-face {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.25rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.home-face.is-away {
+    visibility: hidden;
+}
+
+.home-name {
+    font-size: clamp(1.75rem, 7vw, 2.75rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.home-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+    text-transform: lowercase;
+}
+
+.home-links a {
+    color: var(--dir);
     text-decoration: none;
+    text-underline-offset: 0.25em;
+}
+
+.home-links a:hover {
+    text-decoration: underline;
+}
+
+.home-face a:focus-visible,
+.home-cursor:focus-visible {
+    outline: 1px solid var(--cursor);
+    outline-offset: 3px;
+}
+
+.home-cursor {
+    justify-self: start;
+    margin: -0.625rem -1rem;
+    padding: 0.625rem 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.home-cursor:focus-visible {
+    outline-offset: -5px;
+}
+
+.home-cursor span {
+    display: block;
+    width: clamp(0.9rem, 3.4vw, 1.35rem);
+    height: clamp(1.75rem, 7vw, 2.75rem);
+    background: var(--cursor);
+    animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ---- The shell takes over the page ---- */
+
+.shell {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    padding: var(--space-xl) max(1.5rem, calc((100vw - 680px) / 2 + 1.5rem)) 4rem;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.6;
+    background: var(--bg-color);
     color: var(--text-color);
-    border-bottom: 1px solid var(--border-color);
-    transition: background-color var(--duration-fast) var(--ease-out);
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-tertiary) transparent;
+    cursor: text;
 }
 
-.table-row:last-child {
-    border-bottom: none;
+.shell-out > div {
+    min-height: 1.6em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.table-row:hover {
-    background-color: transparent;
+.shell-line {
+    display: flex;
 }
 
-.table-row .col-date {
-    color: var(--text-tertiary);
-    font-size: var(--text-sm);
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
-    min-width: 90px;
+.shell-prompt {
+    flex: none;
+    white-space: pre;
 }
 
-.table-row .col-title {
-    color: var(--text-color);
-    font-weight: 500;
-    font-size: 1.0625rem;
-    transition: color var(--duration-fast) var(--ease-out);
+.shell input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    caret-color: var(--cursor);
+    caret-shape: block;
 }
 
-.table-row:hover .col-title {
-    color: var(--link-color);
+.shell a {
+    color: inherit;
+    text-decoration: none;
 }
 
-/* Mobile - Post table */
+.shell a:hover {
+    text-decoration: underline;
+}
+
+.shell-host {
+    color: var(--prompt);
+}
+
+.shell-dir,
+.shell a.shell-dir,
+.shell-key {
+    color: var(--dir);
+}
+
+.shell-out > .shell-ls {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+}
+
+.shell-out > .shell-fetch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    padding: 0.5rem 0;
+}
+
+.shell-art {
+    font: inherit;
+    line-height: 1.25;
+    color: var(--prompt);
+}
+
+.shell-colors {
+    display: flex;
+    margin-top: 0.75rem;
+}
+
+.shell-colors span {
+    width: 1.75rem;
+    height: 0.9rem;
+}
+
 @media (max-width: 600px) {
-    .table-row {
+    .home-face,
+    .shell {
+        font-size: 16px; /* smaller makes iOS zoom in on focus */
+    }
+
+    .shell-host {
+        display: none;
+    }
+
+    .home-links {
         flex-direction: column;
-        gap: var(--space-xs);
-        padding: var(--space-md) 0;
-    }
-
-    .table-row .col-date {
-        order: 2;
-        font-size: var(--text-xs);
-        min-width: auto;
-    }
-
-    .table-row .col-title {
-        order: 1;
-        font-size: 1rem;
+        align-items: flex-start;
+        row-gap: 0.4rem;
     }
 }
 
@@ -486,11 +630,6 @@ main.container {
     text-decoration: none;
     font-size: var(--text-xs);
     transition: color var(--duration-fast) var(--ease-out);
-}
-
-.tags a::before {
-    content: '#';
-    opacity: 0.5;
 }
 
 .tags a:hover {
@@ -841,6 +980,34 @@ main.container {
 }
 
 /* ============================================
+   MONOSPACE CHROME - everything around the prose
+   ============================================ */
+
+.site-title,
+.site-nav a,
+.post-item time,
+.post-item h2,
+.year,
+.post-header h1,
+.post-meta,
+.post-nav-label,
+.post-nav a,
+.site-footer p,
+.social-links a {
+    font-family: var(--font-mono);
+    font-weight: 400;
+}
+
+.site-title,
+.post-item h2 { font-size: 1rem; letter-spacing: 0; }
+
+.post-header h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+}
+
+/* ============================================
    RESPONSIVE
    ============================================ */
 
@@ -922,148 +1089,4 @@ button:focus-visible {
     .container {
         max-width: 100%;
     }
-}
-
-/* ============================================
-   SYNTAX HIGHLIGHTING - Muted, editorial
-   Grayscale with subtle color accents
-   ============================================ */
-
-/* Light mode - muted grayscale */
-.highlight .c,      /* Comment */
-.highlight .ch,     /* Comment.Hashbang */
-.highlight .cm,     /* Comment.Multiline */
-.highlight .cp,     /* Comment.Preproc */
-.highlight .cpf,    /* Comment.PreprocFile */
-.highlight .c1,     /* Comment.Single */
-.highlight .cs {    /* Comment.Special */
-    color: #8b8b8b;
-    font-style: italic;
-}
-
-.highlight .k,      /* Keyword */
-.highlight .kc,     /* Keyword.Constant */
-.highlight .kd,     /* Keyword.Declaration */
-.highlight .kn,     /* Keyword.Namespace */
-.highlight .kp,     /* Keyword.Pseudo */
-.highlight .kr,     /* Keyword.Reserved */
-.highlight .kt {    /* Keyword.Type */
-    color: #4a4a4a;
-    font-weight: 500;
-}
-
-.highlight .s,      /* String */
-.highlight .sa,     /* String.Affix */
-.highlight .sb,     /* String.Backtick */
-.highlight .sc,     /* String.Char */
-.highlight .dl,     /* String.Delimiter */
-.highlight .sd,     /* String.Doc */
-.highlight .s2,     /* String.Double */
-.highlight .se,     /* String.Escape */
-.highlight .sh,     /* String.Heredoc */
-.highlight .si,     /* String.Interpol */
-.highlight .sx,     /* String.Other */
-.highlight .sr,     /* String.Regex */
-.highlight .s1,     /* String.Single */
-.highlight .ss {    /* String.Symbol */
-    color: #5a6a5a;
-}
-
-.highlight .m,      /* Number */
-.highlight .mb,     /* Number.Bin */
-.highlight .mf,     /* Number.Float */
-.highlight .mh,     /* Number.Hex */
-.highlight .mi,     /* Number.Integer */
-.highlight .il,     /* Number.Integer.Long */
-.highlight .mo,     /* Number.Oct */
-.highlight .o,      /* Operator */
-.highlight .ow {    /* Operator.Word */
-    color: #555555;
-}
-
-.highlight .n,      /* Name */
-.highlight .na,     /* Name.Attribute */
-.highlight .nb,     /* Name.Builtin */
-.highlight .bp,     /* Name.Builtin.Pseudo */
-.highlight .nc,     /* Name.Class */
-.highlight .no,     /* Name.Constant */
-.highlight .nd,     /* Name.Decorator */
-.highlight .ni,     /* Name.Entity */
-.highlight .ne,     /* Name.Exception */
-.highlight .nf,     /* Name.Function */
-.highlight .fm,     /* Name.Function.Magic */
-.highlight .nl,     /* Name.Label */
-.highlight .nn,     /* Name.Namespace */
-.highlight .nx,     /* Name.Other */
-.highlight .py,     /* Name.Property */
-.highlight .nt,     /* Name.Tag */
-.highlight .nv,     /* Name.Variable */
-.highlight .vc,     /* Name.Variable.Class */
-.highlight .vg,     /* Name.Variable.Global */
-.highlight .vi,     /* Name.Variable.Instance */
-.highlight .vm {    /* Name.Variable.Magic */
-    color: var(--text-color);
-}
-
-.highlight .p,      /* Punctuation */
-.highlight .w {     /* Whitespace */
-    color: var(--text-secondary);
-}
-
-.highlight .err {   /* Error */
-    color: #8b4049;
-}
-
-/* Dark mode syntax - same muted philosophy */
-[data-theme="dark"] .highlight .c,
-[data-theme="dark"] .highlight .ch,
-[data-theme="dark"] .highlight .cm,
-[data-theme="dark"] .highlight .cp,
-[data-theme="dark"] .highlight .cpf,
-[data-theme="dark"] .highlight .c1,
-[data-theme="dark"] .highlight .cs {
-    color: #6a6a6a;
-}
-
-[data-theme="dark"] .highlight .k,
-[data-theme="dark"] .highlight .kc,
-[data-theme="dark"] .highlight .kd,
-[data-theme="dark"] .highlight .kn,
-[data-theme="dark"] .highlight .kp,
-[data-theme="dark"] .highlight .kr,
-[data-theme="dark"] .highlight .kt {
-    color: #c0c0c0;
-}
-
-[data-theme="dark"] .highlight .s,
-[data-theme="dark"] .highlight .sa,
-[data-theme="dark"] .highlight .sb,
-[data-theme="dark"] .highlight .sc,
-[data-theme="dark"] .highlight .dl,
-[data-theme="dark"] .highlight .sd,
-[data-theme="dark"] .highlight .s2,
-[data-theme="dark"] .highlight .se,
-[data-theme="dark"] .highlight .sh,
-[data-theme="dark"] .highlight .si,
-[data-theme="dark"] .highlight .sx,
-[data-theme="dark"] .highlight .sr,
-[data-theme="dark"] .highlight .s1,
-[data-theme="dark"] .highlight .ss {
-    color: #9aaa9a;
-}
-
-[data-theme="dark"] .highlight .m,
-[data-theme="dark"] .highlight .mb,
-[data-theme="dark"] .highlight .mf,
-[data-theme="dark"] .highlight .mh,
-[data-theme="dark"] .highlight .mi,
-[data-theme="dark"] .highlight .il,
-[data-theme="dark"] .highlight .mo,
-[data-theme="dark"] .highlight .o,
-[data-theme="dark"] .highlight .ow {
-    color: #a0a0a0;
-}
-
-[data-theme="dark"] .highlight .err {
-    color: #c07080;
 }

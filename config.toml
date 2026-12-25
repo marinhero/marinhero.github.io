@@ -4,14 +4,17 @@ title = "Marín Alcaraz"
 theme = "clarity"
 
 [params]
-  description = "Software engineer, writer, and thinker. Writing about technology, systems, and ideas."
+  description = "Marín Alcaraz's personal site: writing and projects"
   mainSections = ["posts"]
-  copyright = "Marín Alcaraz"
+
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/marinhero"
 
 [languages]
   [languages.en]
     label = "English"
-    title = "Marín's - Blog"
+    title = "Marín Alcaraz"
     subtitle = ""
     keywords = ""
     copyright = ""
@@ -37,12 +40,17 @@ theme = "clarity"
 
 [menu]
   [[menu.main]]
-    identifier = "about"
-    name = "About"
-    url = "/pages/marin"
+    identifier = "writing"
+    name = "Writing"
+    url = "/posts/"
     weight = 1
   [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/pages/marin/"
+    weight = 3
+  [[menu.main]]
     identifier = "projects"
-    name = "Projects / Toys"
-    url = "/pages/projects"
+    name = "Projects"
+    url = "/pages/projects/"
     weight = 2

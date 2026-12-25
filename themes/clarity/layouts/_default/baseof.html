@@ -20,7 +20,7 @@
         document.documentElement.setAttribute('data-theme', theme);
     </script>
 </head>
-<body>
+<body{{ if .IsHome }} class="home"{{ end }}>
     {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
 
     <main class="container">

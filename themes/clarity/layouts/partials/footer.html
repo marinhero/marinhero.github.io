@@ -1,10 +1,10 @@
 <footer class="site-footer">
     <div class="container">
-        <p>&copy; {{ now.Year }} {{ .Site.Title }}{{ with .Site.Params.copyright }} • {{ . }}{{ end }}</p>
+        <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
         {{ with .Site.Params.social }}
         <div class="social-links">
-            {{ range $name, $url := . }}
-                <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $name }}">{{ $name }}</a>
+            {{ range . }}
+                <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
             {{ end }}
         </div>
         {{ end }}

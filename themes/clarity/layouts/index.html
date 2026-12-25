@@ -1,11 +1,54 @@
-{{ define "main" }}
-<div class="post-table">
-    {{ $posts := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-    {{ range $posts }}
-    <a href="{{ .RelPermalink }}" class="table-row">
-        <span class="col-date">{{ .Date.Format "2006-01-02" }}</span>
-        <span class="col-title">{{ .Title }}</span>
-    </a>
-    {{ end }}
+{{ define "header" }}
+<div class="home-tools">
+    <button id="theme-toggle" aria-label="Toggle dark mode"><span class="theme-icon">◐</span></button>
 </div>
 {{ end }}
+
+{{ define "main" }}
+{{- /* The hidden shell's files: about.md, writing/ and projects/, built from the real content. */ -}}
+{{- $writing := slice -}}
+{{- range where .Site.RegularPages "Section" "posts" -}}
+    {{- $writing = $writing | append (dict "name" (printf "%s.md" .File.ContentBaseName) "url" .RelPermalink "text" (printf "# %s\n%s\n\n%s" .Title (.Date.Format "2006-01-02") .RawContent)) -}}
+{{- end -}}
+{{- $projects := slice -}}
+{{- $projectsURL := "" -}}
+{{- with .Site.GetPage "/pages/projects" -}}
+    {{- $projectsURL = .RelPermalink -}}
+    {{- range findRESubmatch `(?s)<li>\s*<p><strong><a href="([^"]+)">([^<]+)</a></strong>:\s*(.*?)</p>` .Content -}}
+        {{- $projects = $projects | append (dict "name" (index . 2 | urlize) "url" (index . 1) "text" (printf "# %s\n\n%s" (index . 2) (index . 3 | plainify | htmlUnescape))) -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $projects }}{{ warnf "shell: no projects found, check the list format in content/pages/projects.md" }}{{ end -}}
+{{- $about := dict -}}
+{{- with .Site.GetPage "/pages/marin" -}}
+    {{- $about = dict "name" "about.md" "url" .RelPermalink "text" (strings.TrimSpace .RawContent) -}}
+{{- end -}}
+{{- $files := dict "about" $about "writing" (dict "url" (relURL "/posts/") "files" $writing) "projects" (dict "url" $projectsURL "files" $projects) -}}
+{{- $data := $files | jsonify | resources.FromString "shell.json" | fingerprint -}}
+
+<div id="home" data-files="{{ $data.RelPermalink }}">
+    <div class="home-face" id="home-face">
+        <h1 class="home-name">{{ .Site.Title }}</h1>
+        <button class="home-cursor" id="home-cursor" aria-label="Open the shell" hidden><span></span></button>
+        <nav class="home-links" aria-label="Main">
+            {{ range .Site.Menus.main }}
+            <a href="{{ .URL }}">{{ .Name }}</a>
+            {{ end }}
+            {{ range .Site.Params.social }}
+            <a href="{{ .url }}" rel="me">{{ .name }}</a>
+            {{ end }}
+        </nav>
+    </div>
+    <section class="shell" id="shell" aria-label="Shell" hidden>
+        <div class="shell-out" id="shell-out" role="log"></div>
+        <form class="shell-line" id="shell-form">
+            <label class="shell-prompt" id="shell-prompt" for="shell-input"></label>
+            <input id="shell-input" type="text" aria-label="Command" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        </form>
+    </section>
+</div>
+<script src="{{ "js/shell.js" | relURL }}" defer></script>
+{{ end }}
+
+{{/* Go ignores empty overrides, so print an empty string to drop the footer. */}}
+{{ define "footer" }}{{ print "" }}{{ end }}
