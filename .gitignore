@@ -15,3 +15,6 @@
 .vscode
 
 .DS_Store
+
+# Hugo build output
+/public/
