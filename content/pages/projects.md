@@ -3,7 +3,7 @@ title: "Projects"
 draft: false
 ---
 
-Things I've made, mostly for myself.
+Things I've made.
 
 - **[pele-gif](https://github.com/marinhero/pele-gif)**: Turns Mermaid diagrams into animated GIFs for Google Docs. It works as a skill for Claude Code, Codex and Pi, or from the command line. Written in JavaScript.
 
