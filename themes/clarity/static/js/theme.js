@@ -21,3 +21,13 @@
         }, 300);
     });
 })();
+
+// A line of ice, with light moving along it, under the menu link for the
+// current section. Other pages, like tags, get a random one. The homepage has none.
+(function() {
+    const links = document.querySelectorAll('.site-nav a');
+    if (!links.length) return;
+    const link = document.querySelector('.site-nav a[aria-current]')
+        || links[Math.floor(Math.random() * links.length)];
+    link.classList.add('is-ice');
+})();

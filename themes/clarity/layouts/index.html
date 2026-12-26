@@ -14,8 +14,8 @@
 {{- $projectsURL := "" -}}
 {{- with .Site.GetPage "/pages/projects" -}}
     {{- $projectsURL = .RelPermalink -}}
-    {{- range findRESubmatch `(?s)<li>\s*<p><strong><a href="([^"]+)">([^<]+)</a></strong>:\s*(.*?)</p>` .Content -}}
-        {{- $projects = $projects | append (dict "name" (index . 2 | urlize) "url" (index . 1) "text" (printf "# %s\n\n%s" (index . 2) (index . 3 | plainify | htmlUnescape))) -}}
+    {{- range findRESubmatch `(?s)<li>\s*<p><strong>(?:<a href="([^"]+)">)?([^<]+)(?:</a>)?</strong>:\s*(.*?)</p>` .Content -}}
+        {{- $projects = $projects | append (dict "name" (index . 2 | urlize) "url" (index . 1 | default $projectsURL) "text" (printf "# %s\n\n%s" (index . 2) (index . 3 | plainify | htmlUnescape))) -}}
     {{- end -}}
 {{- end -}}
 {{- if not $projects }}{{ warnf "shell: no projects found, check the list format in content/pages/projects.md" }}{{ end -}}
@@ -28,16 +28,47 @@
 
 <div id="home" data-files="{{ $data.RelPermalink }}">
     <div class="home-face" id="home-face">
-        <h1 class="home-name">{{ .Site.Title }}</h1>
+        <h1 class="home-name" id="home-name" aria-label="{{ .Site.Title }}">{{ .Site.Title }}</h1>
         <button class="home-cursor" id="home-cursor" aria-label="Open the shell" hidden><span></span></button>
         <nav class="home-links" aria-label="Main">
             {{ range .Site.Menus.main }}
-            <a href="{{ .URL }}">{{ .Name }}</a>
+            <a href="{{ .URL }}" aria-label="{{ .Name }}">{{ .Name }}</a>
             {{ end }}
             {{ range .Site.Params.social }}
-            <a href="{{ .url }}" rel="me">{{ .name }}</a>
+            <a href="{{ .url }}" rel="me" aria-label="{{ .name }}">{{ .name }}</a>
             {{ end }}
         </nav>
+        <script>
+            // Decode the name, then the menu, from left to right out of random characters.
+            // Runs once, on load. Inline so it starts before the first paint.
+            (() => {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const name = document.getElementById('home-name');
+                const glyphs = 'abcdefghijklmnopqrstuvwxyz0123456789#*&+=<>$@';
+                const wait = 6, perLetter = 2; // in frames of 50 ms
+                const nameDone = wait + name.textContent.length * perLetter;
+
+                // The menu settles faster, but only starts once the name is complete
+                const parts = [{ el: name, start: wait, perLetter }];
+                document.querySelectorAll('.home-links a').forEach(el => parts.push({ el, start: nameDone, perLetter: 1 }));
+                parts.forEach(part => part.text = [...part.el.textContent]);
+
+                let frame = 0;
+                const draw = () => {
+                    let done = true;
+                    for (const { el, text, start, perLetter } of parts) {
+                        const settled = Math.floor((frame - start) / perLetter);
+                        if (settled < text.length) done = false;
+                        el.textContent = text.map((c, i) => i < settled || c === ' '
+                            ? c : glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
+                    }
+                    frame++;
+                    if (done) clearInterval(timer);
+                };
+                const timer = setInterval(draw, 50);
+                draw();
+            })();
+        </script>
     </div>
     <section class="shell" id="shell" aria-label="Shell" hidden>
         <div class="shell-out" id="shell-out" role="log"></div>

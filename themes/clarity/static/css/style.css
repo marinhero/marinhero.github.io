@@ -26,6 +26,12 @@
     --dir: #3355AA;
     --cursor: #4A4A4A;
 
+    /* Ice, in shades of the link color (--dir) */
+    --ice-deep: #3355AA;
+    --ice-mid: #6A84CC;
+    --ice-pale: #A2B2E4;
+    --ice-glint: #DDE3F8;
+
     /* Code */
     --code-blue: #3355AA;
     --code-cyan: #1F6670;
@@ -82,6 +88,12 @@
     --prompt: #00CD00;
     --dir: #7A7AFF;
     --cursor: #E5E5E5;
+
+    /* Ice, in shades of the link color (--dir) */
+    --ice-deep: #4A4AB0;
+    --ice-mid: #7A7AFF;
+    --ice-pale: #B9B9FF;
+    --ice-glint: #FFFFFF;
 
     /* Code */
     --code-blue: #7a7aff;
@@ -160,6 +172,21 @@ main.container {
     gap: var(--space-sm) var(--space-xl);
 }
 
+/* Faint line under the header and above the footer */
+.site-header .container::after,
+.site-footer .container::before {
+    content: "";
+    flex: none;
+    width: 100%;
+    height: 1px;
+    background: var(--text-tertiary);
+    opacity: 0.25;
+}
+
+.site-header .container::after {
+    margin-top: var(--space-sm);
+}
+
 .site-title a {
     color: var(--text-color);
     text-decoration: none;
@@ -182,9 +209,8 @@ main.container {
     color: var(--text-color);
 }
 
-.site-title a:hover,
 .site-nav a:hover {
-    text-decoration: underline;
+    color: var(--text-color);
 }
 
 /* Theme Toggle */
@@ -280,7 +306,7 @@ main.container {
 }
 
 .home-links a:hover {
-    text-decoration: underline;
+    color: var(--text-color);
 }
 
 .home-face a:focus-visible,
@@ -427,6 +453,36 @@ main.container {
 }
 
 /* ============================================
+   ICE - line under the current section's menu link (see theme.js)
+   ============================================ */
+
+.is-ice {
+    position: relative;
+}
+
+/* The gradient is three times as wide as the link and starts and ends in the
+   same color, so it can slide by its full width and repeat without a break. */
+.is-ice::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -0.25rem; /* below the link, so nothing around it moves */
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(to right,
+        var(--ice-deep) 0%, var(--ice-mid) 14%, var(--ice-pale) 24%, var(--ice-mid) 34%,
+        var(--ice-deep) 46%, var(--ice-mid) 60%, var(--ice-pale) 70%, var(--ice-glint) 77%,
+        var(--ice-pale) 84%, var(--ice-deep) 100%) 150% 0 / 300% 100% repeat-x;
+    animation: ice 5s linear infinite;
+}
+
+/* 150% is one full gradient to the left of 0 */
+@keyframes ice {
+    to {
+        background-position: 0 0;
+    }
+}
+
+/* ============================================
    TITLES AND LISTS
    ============================================ */
 
@@ -488,6 +544,12 @@ main.container {
 
 .post-header {
     margin-bottom: var(--space-xl);
+}
+
+.post-title {
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(to right, var(--ice-deep), var(--ice-mid), var(--ice-pale)) 1;
 }
 
 .post-meta {
@@ -714,10 +776,20 @@ main.container {
     color: var(--text-tertiary);
 }
 
+.site-footer .container::before {
+    margin-bottom: var(--space-lg);
+}
+
 .site-footer .container {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 0 var(--space-lg);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
     gap: 0 var(--space-lg);
 }
 

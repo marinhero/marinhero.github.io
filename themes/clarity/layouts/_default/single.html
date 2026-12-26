@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="post">
     <header class="post-header">
-        <h1 class="page-title">{{ .Title }}</h1>
+        <h1 class="page-title{{ if eq .Section "posts" }} post-title{{ end }}">{{ .Title }}</h1>
         {{ if eq .Section "posts" }}
         <div class="post-meta">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
