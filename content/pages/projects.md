@@ -3,12 +3,14 @@ title: "Projects"
 draft: false
 ---
 
-Things I've built, mostly to solve a need of my own. Corriente and Fluid are toys: small personal tools, mostly written by AI, with source available upon request.
+Things I've made, mostly for myself.
 
-- **[Corriente](/posts/fluid/)**: Self-hosted music downloader. Resolves streaming URLs into organized, tagged audio files with automatic metadata and album art. Built with TypeScript and Deno.
+- **[pele-gif](https://github.com/marinhero/pele-gif)**: Turns Mermaid diagrams into animated GIFs for Google Docs. It works as a skill for Claude Code, Codex and Pi, or from the command line. Written in JavaScript.
 
-- **[Fluid](/posts/fluid/)**: Terminal-based music file manager with vim-style dual-pane navigation. Copies music to USB devices with options to preserve directory structure or flatten. Built with Go and Bubbletea.
+- **[Corriente](/posts/fluid/)**: I send it a streaming link and it downloads the songs, tags them and sorts them into folders on my server. Written in TypeScript with Deno.
 
-- **[RPE Max Calculator](https://github.com/marinhero/rpemax)**: Deno/Denoflare API that calculates weightlifting set weights based on RPE, one rep max, and set count. Integrated with iOS Shortcuts for gym use.
+- **[Fluid](/posts/fluid/)**: A file manager for the terminal, with vim keys. I use it to copy music from my server to my swimming headphones. Written in Go with Bubbletea.
 
-- **[Tsetris](https://marinhero.com/tsetris/)**: Tetris clone built in TypeScript with HTML Canvas. Features custom rotation algorithm for any piece shape. [Source](https://github.com/marinhero/tsetris)
+- **[Tsetris](https://marinhero.com/tsetris/)**: Tetris for the browser. I made it from scratch to get better at TypeScript, and I [wrote about it](/posts/typescript-tetris/). Written in TypeScript with HTML Canvas. [Source](https://github.com/marinhero/tsetris)
+
+- **[RPE Max Calculator](https://github.com/marinhero/rpemax)**: Tells me how much weight to lift based on RPE, one rep max and set count. I use it at the gym from an iOS shortcut. Written in TypeScript with Deno and Denoflare.
