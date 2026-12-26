@@ -22,38 +22,12 @@
     });
 })();
 
-// Mobile menu toggle
+// A line of ice, with light moving along it, under the menu link for the
+// current section. Other pages, like tags, get a random one. The homepage has none.
 (function() {
-    const menuToggle = document.getElementById('menu-toggle');
-    const siteNav = document.getElementById('site-nav');
-
-    if (!menuToggle || !siteNav) return;
-
-    menuToggle.addEventListener('click', function() {
-        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-
-        menuToggle.setAttribute('aria-expanded', !isOpen);
-        siteNav.classList.toggle('is-open');
-
-        // Prevent body scroll when menu is open
-        document.body.style.overflow = isOpen ? '' : 'hidden';
-    });
-
-    // Close menu when clicking a link
-    siteNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            menuToggle.setAttribute('aria-expanded', 'false');
-            siteNav.classList.remove('is-open');
-            document.body.style.overflow = '';
-        });
-    });
-
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
-            menuToggle.setAttribute('aria-expanded', 'false');
-            siteNav.classList.remove('is-open');
-            document.body.style.overflow = '';
-        }
-    });
+    const links = document.querySelectorAll('.site-nav a');
+    if (!links.length) return;
+    const link = document.querySelector('.site-nav a[aria-current]')
+        || links[Math.floor(Math.random() * links.length)];
+    link.classList.add('is-ice');
 })();
