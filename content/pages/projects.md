@@ -5,7 +5,7 @@ draft: false
 
 Things I've made.
 
-- **[Pace Abroad](https://apps.garmin.com/apps/a187ed2a-66ac-4a4d-a7c9-cfce17d21502)**: Shows my running pace in kilometers and miles together on my Garmin watch. It can show distance too, and I [wrote about it](/posts/pace-abroad/). Written in Monkey C.
+- **[Pace Abroad](/posts/pace-abroad/)**: Shows my running pace in kilometers and miles together on my Garmin watch. It can show distance too. Written in Monkey C.
 
 - **[pele-gif](https://github.com/marinhero/pele-gif)**: Turns Mermaid diagrams into animated GIFs for Google Docs. It works as a skill for Claude Code, Codex and Pi, or from the command line. Written in JavaScript.
 
